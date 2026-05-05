@@ -1,0 +1,232 @@
+:root {
+    --bg-dark: #121212;
+    --bg-cream: #FDFBF7;
+    --text-primary: #121212;
+    --text-secondary: #505050;
+    --accent-teal: #00BFA5;
+    --accent-orange: #FF6D00;
+    --border-light: rgba(18, 18, 18, 0.1);
+    --transition-slow: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+    --transition-fast: all 0.3s ease;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--text-primary);
+    overflow-x: hidden;
+}
+
+.serif-font {
+    font-family: 'Playfair Display', serif;
+}
+
+.handwriting-font {
+    font-family: 'Cedarville Cursive', cursive;
+}
+
+/* --- Section Layouts --- */
+.section-full {
+    min-height: 100vh;
+    padding: 120px 0;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.bg-dark-section {
+    background-color: var(--bg-dark);
+    color: var(--bg-cream);
+}
+
+.asymmetric-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 30px;
+}
+
+/* --- Typography --- */
+.display-large {
+    font-size: clamp(3rem, 10vw, 8rem);
+    line-height: 0.9;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.text-reveal {
+    overflow: hidden;
+}
+
+.text-reveal span {
+    display: inline-block;
+    transform: translateY(100%);
+    transition: var(--transition-slow);
+}
+
+.reveal-active .text-reveal span {
+    transform: translateY(0);
+}
+
+/* --- Handwriting Animation --- */
+@keyframes writing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+.writing-anim {
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 2px solid var(--accent-teal);
+    animation: writing 3s steps(40, end) forwards;
+}
+
+/* --- Style Showcase --- */
+.style-card {
+    border: 1px solid var(--border-light);
+    padding: 40px;
+    transition: var(--transition-fast);
+    cursor: pointer;
+    background: white;
+}
+
+.style-card:hover {
+    background: var(--bg-dark);
+    color: var(--bg-cream);
+    transform: scale(1.02);
+}
+
+.style-sample {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    display: block;
+}
+
+/* --- Program Grid (Unique) --- */
+.program-item {
+    position: relative;
+    padding: 60px 0;
+    border-bottom: 1px solid var(--border-light);
+    transition: var(--transition-fast);
+}
+
+.program-item:hover {
+    padding-left: 30px;
+    background-color: rgba(0, 191, 165, 0.05);
+}
+
+.program-number {
+    font-size: 1rem;
+    opacity: 0.5;
+    margin-right: 30px;
+}
+
+.program-title {
+    font-size: 2.5rem;
+    font-family: 'Playfair Display', serif;
+}
+
+.program-img-hover {
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 250px;
+    height: 180px;
+    opacity: 0;
+    transition: var(--transition-fast);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.program-item:hover .program-img-hover {
+    opacity: 1;
+    right: 5%;
+}
+
+@media (max-width: 991px) {
+    .program-img-hover {
+        display: none;
+    }
+    .program-title {
+        font-size: 1.8rem;
+    }
+    .program-item {
+        padding: 40px 0;
+    }
+}
+
+/* --- Unique Buttons --- */
+.btn-unique {
+    position: relative;
+    padding: 15px 40px;
+    border: 1px solid var(--text-primary);
+    background: transparent;
+    color: var(--text-primary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    overflow: hidden;
+    transition: var(--transition-fast);
+}
+
+.btn-unique::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--text-primary);
+    transition: var(--transition-fast);
+    z-index: -1;
+}
+
+.btn-unique:hover {
+    color: var(--bg-cream);
+}
+
+.btn-unique:hover::before {
+    left: 0;
+}
+
+/* --- Parallax & Decoration --- */
+.decor-text {
+    position: absolute;
+    font-size: 20rem;
+    font-family: 'Cedarville Cursive', cursive;
+    opacity: 0.03;
+    z-index: -1;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .display-large { 
+        font-size: 3.5rem; 
+        line-height: 1;
+    }
+    .asymmetric-grid { display: block; }
+    .decor-text {
+        font-size: 10rem;
+        opacity: 0.05;
+        top: 5%;
+    }
+    .section-full {
+        padding: 120px 0 60px;
+        min-height: auto;
+    }
+    .btn-unique {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .display-large {
+        font-size: 2.8rem;
+    }
+    .fs-4 {
+        font-size: 1.1rem !important;
+    }
+}
